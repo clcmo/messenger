@@ -5,7 +5,7 @@ const dotenv = require('dotenv');
 dotenv.config();
 
 const messageRoutes = require('./routes/messageRoutes');
-require('./config/db');
+require('./db/config');
 
 const app = express();
 
