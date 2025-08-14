@@ -12,6 +12,16 @@ const app = express();
 app.use(cors());
 app.use(express.json());
 
+app.get('/', (req, res) => {
+  res.json({ 
+    message: 'API do Messenger funcionando!',
+    endpoints: {
+      'GET /api/messages': 'Buscar todas as mensagens',
+      'POST /api/messages': 'Criar nova mensagem'
+    }
+  });
+});
+
 app.use('/api/messages', messageRoutes);
 
 const PORT = process.env.PORT || 5000;
